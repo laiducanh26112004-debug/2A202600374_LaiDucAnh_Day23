@@ -1,0 +1,20 @@
+{"id":"S01_simple","query":"How do I reset my password?","expected_route":"simple","requires_approval":false,"should_retry":false,"tags":["simple"]}
+{"id":"S02_tool","query":"Please lookup order status for order 12345","expected_route":"tool","requires_approval":false,"should_retry":false,"tags":["tool"]}
+{"id":"S03_missing","query":"Can you fix it?","expected_route":"missing_info","requires_approval":false,"should_retry":false,"tags":["clarification"]}
+{"id":"S04_risky","query":"Refund this customer and send confirmation email","expected_route":"risky","requires_approval":true,"should_retry":false,"tags":["hitl","risky"]}
+{"id":"S05_error","query":"Timeout failure while processing request","expected_route":"error","requires_approval":false,"should_retry":true,"tags":["retry"]}
+{"id":"S06_delete","query":"Delete customer account after support verification","expected_route":"risky","requires_approval":true,"should_retry":false,"tags":["hitl","destructive"]}
+{"id":"S07_dead_letter","query":"System failure cannot recover after multiple attempts","expected_route":"error","requires_approval":false,"should_retry":true,"max_attempts":1,"tags":["dead_letter","retry"]}
+{"id":"S08_cancel","query":"Cancel my subscription immediately","expected_route":"risky","requires_approval":true,"should_retry":false,"tags":["risky","cancel"]}
+{"id":"S09_track","query":"Track my shipment status for order ABC123","expected_route":"tool","requires_approval":false,"should_retry":false,"tags":["tool","track"]}
+{"id":"S10_error_crash","query":"System crashed during checkout process","expected_route":"error","requires_approval":false,"should_retry":true,"tags":["error","crash"]}
+{"id":"S11_vague","query":"What is it?","expected_route":"missing_info","requires_approval":false,"should_retry":false,"tags":["vague","missing_info"]}
+{"id":"S12_remove","query":"Remove all my personal data from the database","expected_route":"risky","requires_approval":true,"should_retry":false,"tags":["risky","remove","privacy"]}
+{"id":"S13_lookup","query":"Can you lookup my account balance and payment history?","expected_route":"tool","requires_approval":false,"should_retry":false,"tags":["tool","lookup"]}
+{"id":"S14_unavailable","query":"Service unavailable error when trying to checkout","expected_route":"error","requires_approval":false,"should_retry":true,"tags":["error","unavailable"]}
+{"id":"S15_revoke","query":"Revoke access to this third-party app immediately","expected_route":"risky","requires_approval":true,"should_retry":false,"tags":["risky","revoke"]}
+{"id":"S16_simple_help","query":"How do I use this feature?","expected_route":"simple","requires_approval":false,"should_retry":false,"tags":["simple","help"]}
+{"id":"S17_find_order","query":"Find my most recent order details","expected_route":"tool","requires_approval":false,"should_retry":false,"tags":["tool","find"]}
+{"id":"S18_short_error","query":"It?","expected_route":"missing_info","requires_approval":false,"should_retry":false,"tags":["missing_info","minimal"]}
+{"id":"S19_send_data","query":"Send this customer a special offer and discount code","expected_route":"risky","requires_approval":true,"should_retry":false,"tags":["risky","send"]}
+{"id":"S20_network_error","query":"Network timeout error connecting to database","expected_route":"error","requires_approval":false,"should_retry":true,"tags":["error","network"]}

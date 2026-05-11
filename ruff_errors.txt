@@ -1,0 +1,87 @@
+﻿D:\anaconda\python.exe : warning: The following rules have been removed and 
+ignoring them has no effect:
+At line:1 char:1
++ D:\anaconda\python.exe -m ruff check src --select E501 2>&1 | Out-Fil ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: The fo... has no effect: 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    - ANN101
+    - ANN102
+
+E501 Line too long (109 > 100)
+  --> src\langgraph_agent_lab\nodes.py:89:101
+   |
+87 |     attempt = int(state.get("attempt", 0))
+88 |     if state.get("route") == Route.ERROR.value and attempt < 2:
+89 |         result = f"ERROR: transient failure attempt={attempt} scenario={state.get('scenario_id', 'unknown')}"
+   |                                                                                                     ^^^^^^^^^
+90 |     else:
+91 |         result = f"mock-tool-result for scenario={state.get('scenario_id', 'unknown')}"
+   |
+
+E501 Line too long (107 > 100)
+   --> src\langgraph_agent_lab\nodes.py:177:101
+    |
+175 |         return {
+176 |             "evaluation_result": "needs_retry",
+177 |             "events": [make_event("evaluate", "completed", "tool result indicates failure, retry needed")],
+    |                                                                                                     ^^^^^^^
+178 |         }
+179 |     return {
+    |
+
+E501 Line too long (113 > 100)
+   --> src\langgraph_agent_lab\nodes.py:192:101
+    |
+190 |     """
+191 |     return {
+192 |         "final_answer": "Request could not be completed after maximum retry attempts. Logged for manual review.",
+    |                                                                                                     ^^^^^^^^^^^^^
+193 |         "events": [make_event("dead_letter", "completed", f"max retries exceeded, attempt={state.get('attempt', 0)}")],
+194 |     }
+    |
+
+E501 Line too long (119 > 100)
+   --> src\langgraph_agent_lab\nodes.py:193:101
+    |
+191 |     return {
+192 |         "final_answer": "Request could not be completed after maximum retry attempts. Logged for manual review.",
+193 |         "events": [make_event("dead_letter", "completed", f"max retries exceeded, attempt={state.get('attempt', 0)}")],
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^
+194 |     }
+    |
+
+E501 Line too long (112 > 100)
+  --> src\langgraph_agent_lab\persistence.py:24:101
+   |
+22 |             from langgraph.checkpoint.sqlite import SqliteSaver
+23 |         except ImportError as exc:
+24 |             raise RuntimeError("SQLite checkpointer requires: pip install langgraph-checkpoint-sqlite") from exc
+   |                                                                                                     ^^^^^^^^^^^^
+25 |         return SqliteSaver.from_conn_string(database_url or "checkpoints.db")
+26 |     if kind == "postgres":
+   |
+
+E501 Line too long (116 > 100)
+  --> src\langgraph_agent_lab\persistence.py:30:101
+   |
+28 |             from langgraph.checkpoint.postgres import PostgresSaver
+29 |         except ImportError as exc:
+30 |             raise RuntimeError("Postgres checkpointer requires: pip install langgraph-checkpoint-postgres") from exc
+   |                                                                                                     ^^^^^^^^^^^^^^^^
+31 |         return PostgresSaver.from_conn_string(database_url or "")
+32 |     raise ValueError(f"Unknown checkpointer kind: {kind}")
+   |
+
+E501 Line too long (102 > 100)
+   --> src\langgraph_agent_lab\state.py:107:101
+    |
+105 | def make_event(node: str, event_type: str, message: str, **metadata: Any) -> dict[str, Any]:
+106 |     """Create a normalized event payload."""
+107 |     return LabEvent(node=node, event_type=event_type, message=message, metadata=metadata).model_dump()
+    |                                                                                                     ^^
+    |
+
+Found 7 errors.
